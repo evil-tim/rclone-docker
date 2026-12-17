@@ -3,10 +3,10 @@ services:
     build:
       context: .
       network: host
+    secrets:
+      - aws_credentials
     environment:
-      - AWS_ACCESS_KEY_ID
-      - AWS_SECRET_ACCESS_KEY
-      - AWS_DEFAULT_REGION
+      AWS_SHARED_CREDENTIALS_FILE: /run/secrets/aws_credentials
     volumes:
       # config
       - './config/rclone:/config/rclone'
@@ -18,8 +18,10 @@ services:
       - '/etc/localtime:/etc/localtime:ro'
     cpus: 0.5
     mem_limit: 512m
-    network_mode: host
     user: root
     security_opt:
       - 'no-new-privileges:true'
 
+secrets:
+  aws_credentials:
+    file: ./secrets/aws_credentials
