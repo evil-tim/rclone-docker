@@ -1,5 +1,6 @@
 services:
   rclone:
+    container_name: rclone
     build:
       context: .
       network: host
