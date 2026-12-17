@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   rclone:
     build:
@@ -15,7 +13,7 @@ services:
       # cron
       - './crontab.txt:/etc/crontabs/internal'
       # data to sync
-      - '/media/storage/_:/data/_'
+      - '/mnt/storage/_:/data/_'
       # timezone
       - '/etc/localtime:/etc/localtime:ro'
     cpus: 0.5
